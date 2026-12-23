@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>projeto transformar | Consultoria de Treinos & Nutrição</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald para títulos de impacto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones esportivos e de interface -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            neon: '#a3e635', // Lime 400 vibrante
+                            neonHover: '#84cc16',
+                            dark: '#09090b',   // Zinc 950
+                            card: '#18181b',   // Zinc 900
+                            border: '#27272a'  // Zinc 800
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-zinc-950 overflow-x-hidden">
+
+    <!-- Notificação Toast Customizada (Substitui alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navbar Fixa -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-neon flex items-center justify-center text-zinc-950 font-bold text-xl shadow-lg shadow-brand-neon/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl tracking-wider font-bold text-white">projeto<span class="text-brand-neon">transformar  </span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-zinc-400 -mt-1">Treino & Nutrição</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#resultados" class="hover:text-brand-neon transition-colors">Antes & Depois</a>
+                    <a href="#planos" class="hover:text-brand-neon transition-colors">Planos e Valores</a>
+                    <a href="#orcamento" class="hover:text-brand-neon transition-colors">Gerador de Orçamento</a>
+                </nav>
+
+                <!-- Botão CTA Header -->
+                <div class="flex items-center gap-3">
+                    <a href="#orcamento" class="bg-brand-neon hover:bg-brand-neonHover text-zinc-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl transition-all shadow-lg shadow-brand-neon/20 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                        <span>Montar Orçamento</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Efeitos de luz de fundo -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-neon/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-brand-neon text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-neon animate-pulse"></span>
+                    Metodologia Individualizada • 100% Online ou Presencial
+                </div>
+                
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[1.1] mb-6">
+                    Transforme seu físico com <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-emerald-400">ciência e estratégia</span>
+                </h1>
+                
+                <p class="text-zinc-400 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Protocolos de treinamento e planejamento alimentar feitos sob medida para a sua rotina. Sem dietas malucas, sem treinos genéricos. Resultados reais e comprovados.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#planos" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-neon hover:bg-brand-neonHover text-zinc-950 font-bold text-base transition-all shadow-xl shadow-brand-neon/20 flex items-center justify-center gap-2">
+                        <span>Ver Planos Disponíveis</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="#resultados" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-images text-brand-neon"></i>
+                        <span>Comparar Antes & Depois</span>
+                    </a>
+                </div>
+
+                <!-- Métricas de Autoridade -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mx-auto mt-14 pt-10 border-t border-zinc-800/80">
+                    <div>
+                        <p class="font-display text-2xl sm:text-4xl font-bold text-white">+450</p>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Alunos Transformados</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-4xl font-bold text-brand-neon">100%</p>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Foco em Individualidade</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-4xl font-bold text-white">60 Dias</p>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Protocolo de Choque</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SEÇÃO ANTES E DEPOIS INTERATIVA (COM UPLOAD DINÂMICO) -->
+    <section id="resultados" class="py-16 sm:py-24 bg-zinc-950/60 border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-neon font-semibold text-sm uppercase tracking-wider">Evolução Comprovada</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">Resultados Reais (Antes & Depois)</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">
+                    Arraste a barra central para comparar a evolução. Você também pode carregar suas próprias fotos de alunos abaixo para visualizar e apresentar!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Painel de Controles e Upload de Fotos (Para o Treinador / Usuário) -->
+                <div class="lg:col-span-5 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-neon/10 text-brand-neon flex items-center justify-center">
+                            <i class="fa-solid fa-camera-rotate text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Personalizar Comparativo</h3>
+                            <p class="text-xs text-zinc-400">Insira as 2 fotos do aluno para demonstrar</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mt-6">
+                        <!-- Upload Foto ANTES -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                1. Foto "ANTES" (Início)
+                            </label>
+                            <label for="upload-before" class="flex items-center justify-between w-full px-4 py-3 bg-zinc-950 border border-dashed border-zinc-700 hover:border-brand-neon rounded-xl cursor-pointer transition-colors group">
+                                <span id="before-filename" class="text-sm text-zinc-300 truncate pr-2">Escolher imagem do Antes...</span>
+                                <span class="px-3 py-1.5 bg-zinc-800 group-hover:bg-brand-neon group-hover:text-zinc-950 text-xs font-semibold rounded-lg transition-colors shrink-0">
+                                    <i class="fa-solid fa-upload mr-1"></i> Subir Foto
+                                </span>
+                            </label>
+                            <input type="file" id="upload-before" accept="image/*" class="hidden">
+                        </div>
+
+                        <!-- Upload Foto DEPOIS -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                2. Foto "DEPOIS" (Resultado)
+                            </label>
+                            <label for="upload-after" class="flex items-center justify-between w-full px-4 py-3 bg-zinc-950 border border-dashed border-zinc-700 hover:border-brand-neon rounded-xl cursor-pointer transition-colors group">
+                                <span id="after-filename" class="text-sm text-zinc-300 truncate pr-2">Escolher imagem do Depois...</span>
+                                <span class="px-3 py-1.5 bg-zinc-800 group-hover:bg-brand-neon group-hover:text-zinc-950 text-xs font-semibold rounded-lg transition-colors shrink-0">
+                                    <i class="fa-solid fa-upload mr-1"></i> Subir Foto
+                                </span>
+                            </label>
+                            <input type="file" id="upload-after" accept="image/*" class="hidden">
+                        </div>
+
+                        <!-- Informações Editáveis do Aluno em Destaque -->
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Nome / Caso</label>
+                                <input type="text" id="student-case-name" value="Aluno Lucas M." class="w-full px-3 py-2 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white focus:outline-none focus:border-brand-neon">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Tempo / Resultado</label>
+                                <input type="text" id="student-case-result" value="Projeto 60 Dias (-8kg)" class="w-full px-3 py-2 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white focus:outline-none focus:border-brand-neon">
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between">
+                            <button type="button" id="reset-photos-btn" class="text-xs text-zinc-400 hover:text-white underline transition-colors">
+                                Restaurar fotos de exemplo
+                            </button>
+                            <span class="text-xs text-brand-neon flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved"></i> Privacidade local (não salva em nuvem)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Container do Comparador Deslizante (Slider Antes e Depois) -->
+                <div class="lg:col-span-7">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-zinc-800 shadow-2xl bg-zinc-900 select-none">
+                        <!-- Badge Superior com Nome do Aluno -->
+                        <div class="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                            <span class="px-3 py-1 rounded-lg bg-zinc-950/85 backdrop-blur-md text-xs font-bold uppercase tracking-wider text-zinc-300 border border-zinc-700">
+                                ANTES
+                            </span>
+                            <div class="px-3.5 py-1 rounded-full bg-zinc-950/90 backdrop-blur-md border border-brand-neon/40 text-xs font-semibold text-white shadow-lg">
+                                <span id="display-case-name"></span>  <span id="display-case-result" class="text-brand-neon">Projeto 60 Dias </span>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-brand-neon text-xs font-bold uppercase tracking-wider text-zinc-950 shadow-md">
+                                DEPOIS
+                            </span>
+                        </div>
+
+                        <!-- Área Interativa das Imagens -->
+                        <div id="comparison-container" class="relative w-full h-[380px] sm:h-[460px] overflow-hidden cursor-ew-resize touch-none">
+                            <!-- Imagem DEPOIS (Fundo completo) -->
+                            <img id="img-after" 
+                                 src=" imag 02/WhatsApp Image 2026-12-18 at 14.40.07.jpeg  " 
+                                 onerror="this.src='https://placehold.co/800x600/18181b/a3e635?text=FOTO+DEPOIS+(RESULTADO)'"
+                                 alt="Resultado Depois" 
+                                 class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+
+                            <!-- Imagem ANTES (Recortada via clip-path controlado pelo slider) -->
+                            <div id="before-wrapper" class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+                                <img id="img-before" 
+                                     src=" imag 02/WhatsApp Image 2026-12-18 at 14.43.52 (1).jpeg " 
+                                     onerror="this.src='https://placehold.co/800x600/27272a/ffffff?text=FOTO+ANTES+(INICIO)'"
+                                     alt="Estado Inicial Antes" 
+                                     class="absolute inset-0 w-full h-full object-cover object-center filter grayscale contrast-90">
+                            </div>
+
+                            <!-- Linha Divisória e Botão Central Arrastável -->
+                            <div id="slider-divider" class="absolute top-0 bottom-0 w-1 bg-brand-neon shadow-[0_0_15px_rgba(163,230,53,0.8)] pointer-events-none" style="left: 50%;">
+                                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-brand-neon text-zinc-950 flex items-center justify-center shadow-xl border-4 border-zinc-950">
+                                    <i class="fa-solid fa-arrows-left-right text-sm font-bold"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                        <!-- Barra de Controle Acessível Abaixo da Imagem -->
+                        <div class="bg-zinc-900 px-4 py-3 border-t border-zinc-800 flex items-center gap-4">
+                            <span class="text-xs font-semibold text-zinc-400">Antes</span>
+                            <input type="range" id="comparison-range" min="0" max="100" value="50" aria-label="Comparar Antes e Depois" class="w-full accent-brand-neon cursor-pointer h-2 bg-zinc-800 rounded-lg">
+                            <span class="text-xs font-semibold text-brand-neon">Depois</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+    
+
+    <!-- 3. TABELA DE PLANOS E PREÇOS -->
+    <section id="planos" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-neon font-semibold text-sm uppercase tracking-wider">Investimento no seu shape</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">Escolha o Seu Plano</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">
+                    Selecione o protocolo ideal para o seu objetivo atual e gere seu orçamento personalizado instantaneamente.
+                </p>
+            </div>
+
+            <!-- Grid Responsivo com os 4 Planos Solicitados -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+                
+                <!-- Plano 1: Treinos Especializados 80$ -->
+                <div class="bg-brand-card border border-brand-border hover:border-zinc-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-zinc-800 text-zinc-300 text-xs font-semibold">Foco em Treino</span>
+                            <i class="fa-solid fa-dumbbell text-zinc-500 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white uppercase">Treinos Especializados</h3>
+                        <p class="text-zinc-400 text-xs mt-1.5 min-h-[32px]">Periodização completa de musculação ou performance.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display text-4xl sm:text-5xl font-bold text-white">80$</span>
+                                <span class="text-zinc-400 text-sm">/ protocolo</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Ficha de treino 100% individualizada</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Divisão estratégica de volume e cargas</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Vídeos explicativos de execução</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Ajustes de exercícios conforme equipamentos</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlanAndScroll('treinos', 80, 'Treinos Especializados (80$)')" class="w-full py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        <span>Selecionar Plano</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Plano 2: Consultoria Completa 150$ mensal (DESTAQUE) -->
+                <div class="bg-gradient-to-b from-zinc-900 to-brand-card border-2 border-brand-neon rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative shadow-2xl shadow-brand-neon/10 transition-all duration-300 hover:-translate-y-1">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-neon text-zinc-950 font-bold text-xs uppercase tracking-wider px-4 py-1 rounded-full shadow-md whitespace-nowrap">
+                        Mais Procurado
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-brand-neon/15 text-brand-neon text-xs font-semibold">Treino + Dieta</span>
+                            <i class="fa-solid fa-fire text-brand-neon text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white uppercase">Consultoria Completa</h3>
+                        <p class="text-zinc-400 text-xs mt-1.5 min-h-[32px]">Acompanhamento integrado de treinamento e plano alimentar.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display text-4xl sm:text-5xl font-bold text-brand-neon">150$</span>
+                                <span class="text-zinc-300 text-sm font-medium">/ mensal</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-zinc-200 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span><strong>Plano Alimentar</strong> calculado para sua meta</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span><strong>Treino Especializado</strong> atualizado</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Lista de substituições de alimentos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Feedback e suporte via WhatsApp</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlanAndScroll('completa', 150, 'Consultoria Completa (150$ mensal)')" class="w-full py-3.5 px-4 rounded-xl bg-brand-neon hover:bg-brand-neonHover text-zinc-950 font-bold text-sm transition-colors shadow-lg shadow-brand-neon/20 flex items-center justify-center gap-2">
+                        <span>Selecionar Plano</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Plano 3: Projeto 60 Dias 200$ -->
+                <div class="bg-brand-card border border-brand-border hover:border-zinc-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-semibold">Transformação Rápida</span>
+                            <i class="fa-solid fa-stopwatch text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white uppercase">Projeto 60 Dias</h3>
+                        <p class="text-zinc-400 text-xs mt-1.5 min-h-[32px]">Imersão de 2 meses com ajustes quinzenais para resultado acelerado.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display text-4xl sm:text-5xl font-bold text-white">200$</span>
+                                <span class="text-zinc-400 text-sm">/ pacote 60d</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>2 meses completos de Treino + Dieta</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Reavaliação física por fotos a cada 15 dias</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Ajustes estratégicos de macros e cardio</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Economia em relação ao plano avulso</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlanAndScroll('projeto60', 200, 'Projeto 60 Dias (200$)')" class="w-full py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        <span>Selecionar Plano</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Plano 4: Alta Performance 300$ mensal -->
+                <div class="bg-brand-card border border-brand-border hover:border-zinc-600 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-purple-500/15 text-purple-400 text-xs font-semibold">VIP & Atletas</span>
+                            <i class="fa-solid fa-crown text-purple-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white uppercase">Alta Performance</h3>
+                        <p class="text-zinc-400 text-xs mt-1.5 min-h-[32px]">Acompanhamento máximo, análise semanal e protocolo avançado.</p>
+                        
+                        <div class="my-6 pb-6 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display text-4xl sm:text-5xl font-bold text-white">300$</span>
+                                <span class="text-zinc-400 text-sm">/ mensal</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Check-in semanal detalhado (peso e medidas)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Análise de vídeos de execução dos treinos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Protocolo de suplementação e ergogênicos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-brand-neon mt-1"></i>
+                                <span>Suporte prioritário direto no WhatsApp</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlanAndScroll('altaperformance', 300, 'Alta Performance (300$ mensal)')" class="w-full py-3.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        <span>Selecionar Plano</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SIMULADOR DE ORÇAMENTO E ENVIO DIRETO PELO WHATSAPP -->
+    <section id="orcamento" class="py-16 sm:py-24 bg-zinc-950/80 border-t border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-neon font-semibold text-sm uppercase tracking-wider">Fechamento Rápido</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">Monte Seu Orçamento</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">
+                    Personalize o plano, adicione serviços extras ou descontos e envie a proposta pronta diretamente pelo WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Formulário de Configuração do Orçamento -->
+                <div class="lg:col-span-7 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <form id="quote-form" class="space-y-6">
+                        
+                        <!-- Dados do Aluno e WhatsApp de Destino -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                    Nome do Aluno *
+                                </label>
+                                <input type="text" id="client-name" placeholder="Ex: João Silva" required
+                                       class="w-full px-4 py-3 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-brand-neon transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="whatsapp-phone" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                    WhatsApp de Destino (com DDD) *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">
+                                        <i class="fa-brands fa-whatsapp text-brand-neon"></i>
+                                    </span>
+                                    <input type="tel" id="whatsapp-phone" placeholder="Ex: 5541995060218" value="5541995060218" required
+                                           class="w-full pl-10 pr-4 py-3 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-brand-neon transition-colors">
+                                </div>
+                                <p class="text-[11px] text-zinc-500 mt-1">Digite o número do cliente (para enviar proposta) ou do treinador.</p>
+                            </div>
+                        </div>
+
+                        <!-- Seleção do Plano Principal -->
+                        <div>
+                            <label for="plan-select" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                Plano Escolhido *
+                            </label>
+                            <select id="plan-select" class="w-full px-4 py-3.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm font-medium text-white focus:outline-none focus:border-brand-neon transition-colors cursor-pointer">
+                                <option value="150" data-name="Consultoria Completa (150$ mensal)" selected>Consultoria Completa — 150$ mensal</option>
+                                <option value="80" data-name="Treinos Especializados (80$)">Treinos Especializados — 80$</option>
+                                <option value="200" data-name="Projeto 60 Dias (200$)">Projeto 60 Dias — 200$</option>
+                                <option value="300" data-name="Alta Performance (300$ mensal)">Alta Performance — 300$ mensal</option>
+                            </select>
+                        </div>
+
+                        <!-- Objetivo Principal -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                Objetivo Principal
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="goal" value="Hipertrofia / Ganho de Massa" class="peer sr-only" checked>
+                                    <div class="text-center py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-400 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                                        Hipertrofia
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="goal" value="Emagrecimento / Secar" class="peer sr-only">
+                                    <div class="text-center py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-400 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                                        Emagrecimento
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="goal" value="Definição Muscular" class="peer sr-only">
+                                    <div class="text-center py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-400 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                                        Definição
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="goal" value="Condicionamento / Esporte" class="peer sr-only">
+                                    <div class="text-center py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-400 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                                        Performance
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Adicionais Opcionais -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                Adicionais Opcionais (Somam ao orçamento)
+                            </label>
+                            <div class="space-y-2.5">
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 cursor-pointer transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" class="addon-checkbox w-4 h-4 accent-brand-neon rounded cursor-pointer" data-price="30" data-label="Avaliação Física & Postural Detalhada">
+                                        <span class="text-sm text-zinc-200">Avaliação Física & Postural Detalhada</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-neon">+ 30$</span>
+                                </label>
+
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 cursor-pointer transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" class="addon-checkbox w-4 h-4 accent-brand-neon rounded cursor-pointer" data-price="40" data-label="Guia de Receitas Fit & Marmitas">
+                                        <span class="text-sm text-zinc-200">Guia de Receitas Fit & Marmitas</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-neon">+ 40$</span>
+                                </label>
+
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-700 cursor-pointer transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" class="addon-checkbox w-4 h-4 accent-brand-neon rounded cursor-pointer" data-price="50" data-label="Chamada de Vídeo 1x1 (Alinhamento)">
+                                        <span class="text-sm text-zinc-200">Chamada de Vídeo 1x1 (Alinhamento)</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-neon">+ 50$</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Desconto / Ajuste e Observações -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-1">
+                                <label for="discount-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                    Desconto ($)
+                                </label>
+                                <input type="number" id="discount-input" min="0" value="0" placeholder="0"
+                                       class="w-full px-4 py-3 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white focus:outline-none focus:border-brand-neon transition-colors">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="notes-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                                    Observações / Restrições
+                                </label>
+                                <input type="text" id="notes-input" placeholder="Ex: Treino em casa, intolerância à lactose..."
+                                       class="w-full px-4 py-3 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-brand-neon transition-colors">
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Resumo Dinâmico e Pré-visualização da Mensagem WhatsApp -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-zinc-900 to-brand-card border border-zinc-700 rounded-2xl p-6 sm:p-8 shadow-2xl sticky top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                        <h3 class="font-display text-2xl font-bold uppercase text-white">Resumo do Orçamento</h3>
+                        <span class="px-2.5 py-1 rounded-md bg-brand-neon/10 text-brand-neon text-xs font-semibold">
+                            Pronto para envio
+                        </span>
+                    </div>
+
+                    <!-- Lista Dinâmica dos Itens -->
+                    <div id="summary-items" class="py-5 space-y-3 border-b border-zinc-800 text-sm">
+                        <!-- Preenchido via JavaScript -->
+                    </div>
+
+                    <!-- Valor Total -->
+                    <div class="py-5 flex items-center justify-between">
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-zinc-400">Investimento Total</span>
+                            <span class="text-xs text-zinc-500">Pagamento via PIX ou Cartão</span>
+                        </div>
+                        <div class="text-right">
+                            <span id="summary-total" class="font-display text-4xl sm:text-5xl font-bold text-brand-neon">150$</span>
+                        </div>
+                    </div>
+
+                    <!-- Prévia do Texto que vai para o WhatsApp -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-zinc-400">Prévia da mensagem:</span>
+                            <button type="button" id="copy-quote-btn" class="text-xs text-brand-neon hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copiar texto
+                            </button>
+                        </div>
+                        <div id="whatsapp-preview" class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 font-mono whitespace-pre-line leading-relaxed max-h-44 overflow-y-auto">
+                            <!-- Texto gerado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Botão Principal WhatsApp -->
+                    <button type="button" id="send-whatsapp-btn" class="w-full py-4 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-zinc-950 font-extrabold text-base transition-all shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-3 active:scale-[0.99]">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>Enviar Orçamento no WhatsApp</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-brand-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-display text-xl font-bold text-white">projeto<span class="text-brand-neon">transformar</span></span>
+                <span class="text-zinc-500 text-sm">• Consultoria Esportiva & Nutricional</span>
+            </div>
+            <p class="text-zinc-500 text-xs text-center sm:text-right">
+                © 2026 Todos os direitos reservados. Resultados dependem da adesão individual ao protocolo.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript Completa -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ==========================================
+            // 1. SISTEMA DE NOTIFICAÇÕES TOAST (SEM ALERT)
+            // ==========================================
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                
+                const bgColor = type === 'error' ? 'bg-red-600 text-white' : 'bg-brand-neon text-zinc-950';
+                const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+                
+                toast.className = `${bgColor} px-4 py-3 rounded-xl shadow-2xl font-semibold text-sm flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto`;
+                toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+                
+                container.appendChild(toast);
+                
+                // Animação de entrada
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-4', 'opacity-0');
+                });
+
+                // Remoção automática
+                setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            // ==========================================
+            // 2. COMPARADOR ANTES & DEPOIS + UPLOAD
+            // ==========================================
+            const comparisonContainer = document.getElementById('comparison-container');
+            const beforeWrapper = document.getElementById('before-wrapper');
+            const sliderDivider = document.getElementById('slider-divider');
+            const comparisonRange = document.getElementById('comparison-range');
+
+            function updateSliderPosition(percentage) {
+                const clamped = Math.max(0, Math.min(100, percentage));
+                beforeWrapper.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+                sliderDivider.style.left = `${clamped}%`;
+                comparisonRange.value = clamped;
+            }
+
+            // Controle via barra range inferior
+            comparisonRange.addEventListener('input', (e) => {
+                updateSliderPosition(e.target.value);
+            });
+
+            // Controle via arraste direto na imagem (Mouse e Touch)
+            let isDragging = false;
+
+            function handleMove(clientX) {
+                const rect = comparisonContainer.getBoundingClientRect();
+                const offsetX = clientX - rect.left;
+                const percentage = (offsetX / rect.width) * 100;
+                updateSliderPosition(percentage);
+            }
+
+            comparisonContainer.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                handleMove(e.clientX);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                handleMove(e.clientX);
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            // Suporte a Touch (Celulares e Tablets)
+            comparisonContainer.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                if (e.touches.length > 0) handleMove(e.touches[0].clientX);
+            }, { passive: true });
+
+            comparisonContainer.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length === 0) return;
+                handleMove(e.touches[0].clientX);
+            }, { passive: true });
+
+            window.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            // Upload dinâmico das fotos de Antes e Depois
+            const uploadBefore = document.getElementById('upload-before');
+            const uploadAfter = document.getElementById('upload-after');
+            const imgBefore = document.getElementById('img-before');
+            const imgAfter = document.getElementById('img-after');
+            const beforeFilename = document.getElementById('before-filename');
+            const afterFilename = document.getElementById('after-filename');
+
+            const defaultBeforeSrc = imgBefore.src;
+            const defaultAfterSrc = imgAfter.src;
+
+            function handleImageUpload(inputElement, targetImg, labelElement, typeName) {
+                inputElement.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    if (!file.type.startsWith('image/')) {
+                        showToast('Por favor, selecione apenas arquivos de imagem.', 'error');
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        targetImg.src = event.target.result;
+                        // Remove filtro P&B quando o treinador sobe a foto real do aluno
+                        if (typeName === 'Antes') {
+                            targetImg.classList.remove('grayscale', 'contrast-90');
+                        }
+                        labelElement.textContent = file.name;
+                        showToast(`Foto "${typeName}" atualizada com sucesso!`);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            handleImageUpload(uploadBefore, imgBefore, beforeFilename, 'Antes');
+            handleImageUpload(uploadAfter, imgAfter, afterFilename, 'Depois');
+
+            // Atualização em tempo real do nome/resultado do aluno no badge
+            const caseNameInput = document.getElementById('student-case-name');
+            const caseResultInput = document.getElementById('student-case-result');
+            const displayCaseName = document.getElementById('display-case-name');
+            const displayCaseResult = document.getElementById('display-case-result');
+
+            caseNameInput.addEventListener('input', (e) => {
+                displayCaseName.textContent = e.target.value || 'Aluno';
+            });
+
+            caseResultInput.addEventListener('input', (e) => {
+                displayCaseResult.textContent = e.target.value || 'Transformação';
+            });
+
+            // Botão restaurar fotos padrão
+            document.getElementById('reset-photos-btn').addEventListener('click', () => {
+                imgBefore.src = defaultBeforeSrc;
+                imgBefore.classList.add('grayscale', 'contrast-90');
+                imgAfter.src = defaultAfterSrc;
+                beforeFilename.textContent = 'Escolher imagem do Antes...';
+                afterFilename.textContent = 'Escolher imagem do Depois...';
+                uploadBefore.value = '';
+                uploadAfter.value = '';
+                updateSliderPosition(50);
+                showToast('Fotos de demonstração restauradas.');
+            });
+
+            // ==========================================
+            // 3. SIMULADOR DE ORÇAMENTO & WHATSAPP
+            // ==========================================
+            const clientNameInput = document.getElementById('client-name');
+            const whatsappPhoneInput = document.getElementById('whatsapp-phone');
+            const planSelect = document.getElementById('plan-select');
+            const addonCheckboxes = document.querySelectorAll('.addon-checkbox');
+            const discountInput = document.getElementById('discount-input');
+            const notesInput = document.getElementById('notes-input');
+            const goalRadios = document.querySelectorAll('input[name="goal"]');
+
+            const summaryItemsEl = document.getElementById('summary-items');
+            const summaryTotalEl = document.getElementById('summary-total');
+            const whatsappPreviewEl = document.getElementById('whatsapp-preview');
+
+            // Função global para selecionar plano direto dos cards
+            window.selectPlanAndScroll = function(planKey, price, planFullName) {
+                // Seleciona a opção correspondente no dropdown pelo valor
+                for (let i = 0; i < planSelect.options.length; i++) {
+                    if (Number(planSelect.options[i].value) === price) {
+                        planSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                updateQuoteCalculation();
+                showToast(`Plano "${planFullName}" selecionado!`);
+                
+                const quoteSection = document.getElementById('orcamento');
+                quoteSection.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            function getSelectedGoal() {
+                for (const radio of goalRadios) {
+                    if (radio.checked) return radio.value;
+                }
+                return 'Hipertrofia';
+            }
+
+            function buildWhatsAppMessage(data) {
+                let msg = `🏋️‍♂️ *ORÇAMENTO DE CONSULTORIA ESPORTIVA* 🥗\n\n`;
+                msg += `👤 *Aluno:* ${data.clientName || 'Não informado'}\n`;
+                msg += `🎯 *Objetivo:* ${data.goal}\n\n`;
+                msg += `📋 *Plano Selecionado:*\n`;
+                msg += `• ${data.planName} — *${data.planPrice}$*\n`;
+
+                if (data.addons.length > 0) {
+                    msg += `\n➕ *Adicionais Inclusos:*\n`;
+                    data.addons.forEach(addon => {
+                        msg += `• ${addon.label} (+${addon.price}$)\n`;
+                    });
+                }
+
+                if (data.discount > 0) {
+                    msg += `\n🏷️ *Desconto Aplicado:* -${data.discount}$\n`;
+                }
+
+                if (data.notes.trim() !== '') {
+                    msg += `\n📝 *Observações:* ${data.notes.trim()}\n`;
+                }
+
+                msg += `\n💰 *VALOR TOTAL:* *${data.total}$*\n`;
+                msg += `----------------------------------\n`;
+                msg += `Podemos confirmar o início do seu protocolo? 💪🔥`;
+
+                return msg;
+            }
+
+            function updateQuoteCalculation() {
+                const selectedOption = planSelect.options[planSelect.selectedIndex];
+                const planPrice = Number(selectedOption.value) || 0;
+                const planName = selectedOption.getAttribute('data-name');
+                
+                let addonsTotal = 0;
+                const selectedAddons = [];
+
+                addonCheckboxes.forEach(cb => {
+                    if (cb.checked) {
+                        const price = Number(cb.getAttribute('data-price')) || 0;
+                        const label = cb.getAttribute('data-label');
+                        addonsTotal += price;
+                        selectedAddons.push({ label, price });
+                    }
+                });
+
+                const rawDiscount = Math.max(0, Number(discountInput.value) || 0);
+                const subtotal = planPrice + addonsTotal;
+                const discount = Math.min(rawDiscount, subtotal);
+                const finalTotal = subtotal - discount;
+
+                // Renderiza itens no resumo visual
+                let html = `
+                    <div class="flex items-center justify-between text-white font-medium">
+                        <span>${planName}</span>
+                        <span>${planPrice}$</span>
+                    </div>
+                `;
+
+                selectedAddons.forEach(addon => {
+                    html += `
+                        <div class="flex items-center justify-between text-zinc-400 text-xs">
+                            <span>+ ${addon.label}</span>
+                            <span>${addon.price}$</span>
+                        </div>
+                    `;
+                });
+
+                if (discount > 0) {
+                    html += `
+                        <div class="flex items-center justify-between text-emerald-400 text-xs font-semibold">
+                            <span>Desconto Especial</span>
+                            <span>- ${discount}$</span>
+                        </div>
+                    `;
+                }
+
+                summaryItemsEl.innerHTML = html;
+                summaryTotalEl.textContent = `${finalTotal}$`;
+
+                // Atualiza prévia da mensagem
+                const messageText = buildWhatsAppMessage({
+                    clientName: clientNameInput.value.trim(),
+                    goal: getSelectedGoal(),
+                    planName,
+                    planPrice,
+                    addons: selectedAddons,
+                    discount,
+                    notes: notesInput.value,
+                    total: finalTotal
+                });
+
+                whatsappPreviewEl.textContent = messageText;
+                return messageText;
+            }
+
+            // Ouvintes de eventos para recálculo instantâneo
+            clientNameInput.addEventListener('input', updateQuoteCalculation);
+            planSelect.addEventListener('change', updateQuoteCalculation);
+            discountInput.addEventListener('input', updateQuoteCalculation);
+            notesInput.addEventListener('input', updateQuoteCalculation);
+            addonCheckboxes.forEach(cb => cb.addEventListener('change', updateQuoteCalculation));
+            goalRadios.forEach(r => r.addEventListener('change', updateQuoteCalculation));
+
+            // Botão Copiar Texto do Orçamento (usando execCommand para compatibilidade em iframes)
+            document.getElementById('copy-quote-btn').addEventListener('click', () => {
+                const textToCopy = whatsappPreviewEl.textContent;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Orçamento copiado para a área de transferência!');
+                } catch (err) {
+                    showToast('Não foi possível copiar o texto.', 'error');
+                }
+                document.body.removeChild(tempTextarea);
+            });
+
+            // Botão Enviar Direto pelo WhatsApp
+            document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+                const clientName = clientNameInput.value.trim();
+                if (!clientName) {
+                    clientNameInput.focus();
+                    showToast('Por favor, preencha o Nome do Aluno antes de enviar.', 'error');
+                    return;
+                }
+
+                // Limpa caracteres não numéricos do telefone
+                const rawPhone = whatsappPhoneInput.value.replace(/\D/g, '');
+                if (rawPhone.length < 10) {
+                    whatsappPhoneInput.focus();
+                    showToast('Digite um número de WhatsApp válido com DDD.', 'error');
+                    return;
+                }
+
+                const message = updateQuoteCalculation();
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${rawPhone}?text=${encodedMessage}`;
+
+                showToast('Abrindo WhatsApp com o orçamento...');
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // Inicializa cálculo na carga da página
+            updateQuoteCalculation();
+        });
+    </script>
+</body>
+</html>
